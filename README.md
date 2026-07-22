@@ -1,12 +1,12 @@
 # App For GitOps
 
-This repository will contain the application side of the RKE2 GitOps portfolio
+This repository contains the application side of the RKE2 GitOps portfolio
 project.
 
-The application will later demonstrate:
+The application demonstrates:
 
 - a small Node.js service;
-- unit tests and linting;
+- unit tests;
 - Docker image build;
 - Trivy image scanning;
 - GHCR image publishing;
@@ -17,14 +17,19 @@ The application will later demonstrate:
 | Repository | Responsibility |
 | --- | --- |
 | `app-for-gitops` | Application source code, tests, Dockerfile, Jenkinsfile and CI scripts |
-| `rke2-gitops` | Kubernetes manifests, Argo CD applications, Helm chart, values files and documentation |
+| `rke2-gitops` | Kubernetes manifests, Argo CD applications, values files and documentation |
+| `reusable-helm-charts` | Reusable Helm chart source shared by GitOps projects |
 
 ## Phase Status
 
-Current phase: Phase 0 - preparation and decisions.
+Current phase: Phase 3 - demo application and Docker image preparation.
 
-No application code is created in this phase. The actual service, Dockerfile and
-Jenkinsfile will be added in a later phase.
+The basic Node.js service, tests and Dockerfile exist. Jenkins is still a later
+phase.
+
+This repository does not contain Helm chart source or Kubernetes desired state.
+The reusable generic chart lives in `reusable-helm-charts`, while deployment
+values and Argo CD Application manifests live in `rke2-gitops`.
 
 ## Security Rule
 
