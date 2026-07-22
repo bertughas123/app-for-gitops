@@ -16,12 +16,15 @@ Which image tag should be deployed to Kubernetes?
 
 That deployment decision belongs to the `rke2-gitops` repository.
 
-## Planned Future Tree
+It also does not answer:
 
-The full application tree is not created in Phase 0. Later phases will add it
-gradually.
+```text
+Which reusable Helm templates should be shared by multiple projects?
+```
 
-Target shape:
+That chart source belongs to the `reusable-helm-charts` repository.
+
+## Current Tree
 
 ```text
 app-for-gitops/
@@ -29,24 +32,30 @@ app-for-gitops/
 ├── .gitignore
 ├── .dockerignore
 ├── Dockerfile
-├── Jenkinsfile
 ├── package.json
 ├── src/
-├── tests/
-└── scripts/
-```
-
-## Phase 0 Boundary
-
-Phase 0 creates only:
-
-```text
-app-for-gitops/
-├── README.md
-├── .gitignore
+│   ├── app.js
+│   └── server.js
+├── test/
+│   └── app.test.js
 └── docs/
     └── repository-scope.md
 ```
 
-No application code, image build file, Jenkins credential or GitHub token is
-created in Phase 0.
+## Current Boundary
+
+This repository owns:
+
+- application source code;
+- unit tests;
+- Dockerfile;
+- future CI scripts.
+
+It does not own:
+
+- Kubernetes manifests;
+- Argo CD Applications;
+- environment values;
+- reusable Helm chart templates;
+- Jenkins credentials;
+- GitHub or GHCR tokens.
